@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Nihonjin Desu</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle at top, #151820, #07080b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Noto Sans JP', sans-serif;
+      color: #e5e7eb;
+      overflow: hidden;
+    }
+
+    /* Sakura ambient glow */
+    body::before,
+    body::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      background: rgba(255, 183, 197, 0.12);
+      filter: blur(90px);
+      border-radius: 50%;
+      z-index: 0;
+    }
+
+    body::before {
+      top: -80px;
+      left: -80px;
+    }
+
+    body::after {
+      bottom: -80px;
+      right: -80px;
+    }
+
+    /* Sakura petals */
+    .petal {
+      position: absolute;
+      top: -12%;
+      width: 16px;
+      height: 16px;
+      background: radial-gradient(
+        circle at 30% 30%,
+        #ffd6df,
+        #f5a3b5 70%
+      );
+      border-radius: 60% 40% 60% 40%;
+      opacity: 0.75;
+      filter: blur(0.2px);
+      animation-name: fall, sway;
+      animation-timing-function: linear, ease-in-out;
+      animation-iteration-count: infinite;
+      z-index: 0;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(120vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes sway {
+      0%   { margin-left: 0; }
+      50%  { margin-left: 30px; }
+      100% { margin-left: 0; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 42px 50px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(8px);
+      width: min(90vw, 420px);
+    }
+
+    h1 {
+      font-size: 30px;
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      margin: 0;
+    }
+
+    .sub {
+      margin-top: 10px;
+      font-size: 13px;
+      opacity: 0.65;
+      letter-spacing: 0.15em;
+    }
+
+    .divider {
+      width: 46px;
+      height: 1px;
+      background: linear-gradient(
+        to right,
+        transparent,
+        rgba(255, 183, 197, 0.9),
+        transparent
+      );
+      margin: 26px auto;
+    }
+
+    #timer {
+      font-size: 20px;
+      letter-spacing: 0.08em;
+    }
+
+    /* Mobile scaling */
+    @media (max-width: 480px) {
+      h1 { font-size: 26px; }
+      #timer { font-size: 18px; }
+      .petal { width: 13px; height: 13px; }
+    }
+  </style>
+</head>
+<body>
+
+<script>
+  const petalCount = 18; // still subtle, mobile-safe
+
+  for (let i = 0; i < petalCount; i++) {
+    const petal = document.createElement("div");
+    petal.className = "petal";
+
+    const size = 10 + Math.random() * 8;
+    petal.style.width = size + "px";
+    petal.style.height = size + "px";
+
+    petal.style.left = Math.random() * 100 + "vw";
+
+    const fallDuration = 14 + Math.random() * 12;
+    const swayDuration = 4 + Math.random() * 4;
+
+    petal.style.animationDuration =
+      `${fallDuration}s, ${swayDuration}s`;
+
+    petal.style.animationDelay =
+      `${Math.random() * 10}s, ${Math.random() * 4}s`;
+
+    petal.style.opacity = 0.4 + Math.random() * 0.5;
+
+    document.body.appendChild(petal);
+  }
+</script>
+
+<div class="container">
+  <h1>NIHONJIN DESU</h1>
+  <div class="sub">日本 • 2026.03.16</div>
+
+  <div class="divider"></div>
+
+  <div id="timer"></div>
+</div>
+
+<script>
+  const targetDate = new Date("March 16, 2026 00:00:00").getTime();
+
+  setInterval(() => {
+    const now = new Date().getTime();
+    const diff = targetDate - now;
+
+    if (diff <= 0) {
+      document.getElementById("timer").innerHTML = "出発 ✈";
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("timer").innerHTML =
+      `${days}d ${hours}h ${minutes}m ${seconds}s`;
+  }, 1000);
+</script>
+
+</body>
+</html>
